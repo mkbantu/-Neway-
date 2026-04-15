@@ -1,0 +1,196 @@
+.seller-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f9fafb;
+}
+
+/* ── Hero ── */
+.sp-hero {
+  background: var(--brand);
+  color: #fff;
+  padding: 24px 20px 36px;
+}
+
+.sp-hero-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 16px;
+}
+
+.sp-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(16,185,129,.35);
+}
+
+.sp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.sp-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+.sp-badge.verified {
+  background: rgba(16,185,129,.2);
+  color: var(--accent-h);
+  border: 1px solid rgba(16,185,129,.3);
+}
+.sp-badge.category {
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.8);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.sp-shop-name {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+}
+.sp-owner {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  margin: 0 0 12px;
+}
+.sp-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+}
+
+/* ── Contact card ── */
+.sp-contact-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+  flex-shrink: 0;
+}
+.sp-contact-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,.4);
+  margin: 0;
+}
+.sp-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: opacity .2s;
+  font-family: inherit;
+}
+.sp-contact-btn:hover { opacity: .88; }
+.sp-contact-btn.call {
+  background: #fff;
+  color: var(--brand);
+}
+.sp-contact-btn.whatsapp {
+  background: #22c55e;
+  color: #fff;
+}
+
+/* ── Stats bar ── */
+.sp-stats-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+}
+.sp-stats-bar .container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sp-stats-bar .container::-webkit-scrollbar { display: none; }
+
+.sp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 28px;
+  flex-shrink: 0;
+}
+.sp-stat-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+.sp-stat-lab {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.sp-stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── Body ── */
+.sp-body {
+  flex: 1;
+  padding: 32px 20px 60px;
+}
+.sp-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.sp-section-title span {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .sp-hero-inner {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+  .sp-contact-card {
+    grid-column: 1 / -1;
+    min-width: unset;
+  }
+}
+@media (max-width: 400px) {
+  .sp-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .sp-avatar { width: 56px; height: 56px; font-size: 24px; }
+}
