@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
+import { BrandName, usePlatform } from '../context/PlatformContext'
 import '../App.css'
 
 export default function Home() {
+  const { settings } = usePlatform()
   return (
     <div>
       {/* ── Navbar ── */}
       <header className="navbar">
         <div className="container">
-          <Link to="/" className="nav-logo">Bantu<span>Market</span></Link>
+          <Link to="/" className="nav-logo"><BrandName /></Link>
           <nav className="nav-links">
             <a href="#markets">Markets</a>
             <a href="#sellers">For Sellers</a>
@@ -182,8 +184,8 @@ export default function Home() {
         <div className="container">
           <div className="footer-top">
             <div className="footer-brand">
-              <div className="footer-logo">Bantu<span>Market</span></div>
-              <p>Bringing Rwanda&apos;s modern markets online. Connecting sellers with customers across the country.</p>
+              <div className="footer-logo"><BrandName /></div>
+              <p>{settings.tagline}. Connecting sellers with customers across the country.</p>
             </div>
             <div className="footer-links">
               <a href="#markets">Markets</a>

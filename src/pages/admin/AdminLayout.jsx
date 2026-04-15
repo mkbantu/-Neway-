@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BrandName, usePlatform } from '../../context/PlatformContext'
 import './admin.css'
 
 const navItems = [
@@ -15,12 +16,13 @@ const navItems = [
 ]
 
 export default function AdminLayout({ page, onNavigate, children }) {
+  const { settings } = usePlatform()
   return (
     <div className="admin-shell">
       {/* ── Sidebar ── */}
       <aside className="admin-sidebar">
         <div className="admin-sidebar-logo">
-          <Link to="/">Bantu<span>Market</span></Link>
+          <Link to="/"><BrandName /></Link>
           <div className="admin-sidebar-role">Super Admin</div>
         </div>
 
@@ -54,7 +56,7 @@ export default function AdminLayout({ page, onNavigate, children }) {
             <div className="admin-user-avatar">S</div>
             <div>
               <div className="admin-user-name">Super Admin</div>
-              <div className="admin-user-role">ricomarket.rw</div>
+              <div className="admin-user-role">{settings.domain}</div>
             </div>
           </div>
         </div>

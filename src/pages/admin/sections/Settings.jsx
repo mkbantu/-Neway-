@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { usePlatform } from '../../../context/PlatformContext'
 
 export default function Settings() {
-  const [platform, setPlatform] = useState({ name: 'Bantu Market', domain: 'ricomarket.rw', tagline: "Rwanda's Digital Market Platform", supportPhone: '+250 788 000 000' })
+  const { settings, updateSettings } = usePlatform()
+  const [platform, setPlatform] = useState(settings)
   const [saved, setSaved] = useState(false)
 
   function save(e) {
     e.preventDefault()
+    updateSettings(platform)
     setSaved(true)
     setTimeout(() => setSaved(false), 2500)
   }

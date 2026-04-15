@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { markets, sellers, products } from '../data/markets'
+import { BrandName } from '../context/PlatformContext'
 import '../App.css'
 import './SellerPage.css'
 
@@ -35,7 +36,7 @@ export default function SellerPage() {
       {/* ── Navbar ── */}
       <header className="navbar">
         <div className="container">
-          <Link to="/" className="nav-logo">Bantu<span>Market</span></Link>
+          <Link to="/" className="nav-logo"><BrandName /></Link>
           <nav className="nav-links">
             <Link to={`/markets/${marketId}`}>{market.name}</Link>
           </nav>

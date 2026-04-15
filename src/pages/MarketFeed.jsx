@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { markets, sellers, products, categories } from '../data/markets'
+import { BrandName } from '../context/PlatformContext'
 import '../App.css'
 import './MarketFeed.css'
 
@@ -51,7 +52,7 @@ export default function MarketFeed() {
       {/* ── Navbar ── */}
       <header className="navbar">
         <div className="container">
-          <Link to="/" className="nav-logo">Bantu<span>Market</span></Link>
+          <Link to="/" className="nav-logo"><BrandName /></Link>
           <nav className="nav-links">
             <Link to="/#markets">Markets</Link>
             <Link to="/#sellers">For Sellers</Link>
