@@ -130,6 +130,24 @@ export function AppProvider({ children }) {
     setApprovals(next); save('bm_approvals', next)
   }
 
+  // ── Seller applications ──
+  function submitSellerApplication(data) {
+    const newApp = {
+      id: `app_${Date.now()}`,
+      shopName: data.shopName,
+      ownerName: data.ownerName,
+      category: data.category,
+      marketId: data.marketId,
+      floor: Number(data.floor) || 1,
+      stall: data.stall,
+      phone: data.phone,
+      submitted: 'Just now',
+    }
+    const next = [...approvals, newApp]
+    setApprovals(next); save('bm_approvals', next)
+    return { success: true, id: newApp.id }
+  }
+
   // ── Market passwords ──
   function updateMarketPassword(marketId, newPassword) {
     const next = { ...marketPasswords, [marketId]: newPassword }
@@ -141,7 +159,7 @@ export function AppProvider({ children }) {
     markets, sellers, products, approvals, marketPasswords,
     addMarket, updateMarket, removeMarket, setMarketStatus,
     suspendSeller, reinstateSeller, removeSeller,
-    approveApplication, rejectApplication,
+    approveApplication, rejectApplication, submitSellerApplication,
     updateMarketPassword,
   }
 

@@ -1,0 +1,193 @@
+/* ── Shell ── */
+.ms-shell {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: var(--font);
+}
+
+/* ── Header ── */
+.ms-header {
+  background: var(--brand);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ms-header a { text-decoration: none; font-size: 20px; font-weight: 800; color: #fff; }
+.ms-header-divider { width: 1px; height: 20px; background: rgba(255,255,255,.18); }
+.ms-header-sub { font-size: 11px; color: rgba(255,255,255,.45); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.ms-header-back { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+.ms-header-back:hover { color: rgba(255,255,255,.8); }
+
+/* ── Body ── */
+.ms-body { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Status banners ── */
+.ms-status-banner {
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ms-status-banner.approved  { background: #f0fdf4; border: 1.5px solid #bbf7d0; }
+.ms-status-banner.pending   { background: #fffbeb; border: 1.5px solid #fde68a; }
+.ms-status-banner.suspended { background: #fef2f2; border: 1.5px solid #fecaca; }
+
+.ms-status-icon { font-size: 28px; flex-shrink: 0; }
+.ms-status-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.ms-status-sub { font-size: 13px; color: var(--text-muted); }
+.ms-status-banner > div:nth-child(2) { flex: 1; }
+
+.ms-status-action {
+  padding: 9px 18px;
+  background: var(--accent); color: #fff;
+  border-radius: 8px; text-decoration: none;
+  font-size: 13px; font-weight: 700;
+  white-space: nowrap;
+  transition: opacity .2s;
+}
+.ms-status-action:hover { opacity: .88; }
+
+/* ── Grid ── */
+.ms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ── Card ── */
+.ms-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ms-shop-avatar {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--brand); color: #fff;
+  font-size: 20px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ms-shop-name { font-size: 16px; font-weight: 800; color: var(--text); }
+.ms-shop-owner { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.ms-verified-badge {
+  margin-left: auto;
+  font-size: 11px; font-weight: 700;
+  background: #dcfce7; color: #16a34a;
+  padding: 4px 10px; border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ── Info grid ── */
+.ms-info-grid {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.ms-info-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.ms-info-label { color: var(--text-muted); }
+.ms-info-value { font-weight: 600; color: var(--text); text-align: right; }
+
+.ms-card-actions {
+  padding: 16px 20px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ms-btn-primary {
+  flex: 1;
+  padding: 10px 16px;
+  background: var(--accent); color: #fff;
+  border-radius: 8px; text-decoration: none;
+  font-size: 13px; font-weight: 700; text-align: center;
+  transition: opacity .2s;
+}
+.ms-btn-primary:hover { opacity: .88; }
+.ms-btn-ghost {
+  padding: 10px 16px;
+  background: none; color: var(--text-muted);
+  border: 1.5px solid #e2e8f0; border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px; font-weight: 600; text-align: center;
+  transition: border-color .2s, color .2s;
+}
+.ms-btn-ghost:hover { border-color: #94a3b8; color: var(--text); }
+
+/* ── Section header ── */
+.ms-section-header { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; }
+.ms-section-title { font-size: 14px; font-weight: 700; color: var(--text); }
+
+/* ── Empty state ── */
+.ms-empty { padding: 36px 20px; text-align: center; color: var(--text-muted); font-size: 14px; }
+.ms-empty-icon { font-size: 32px; margin-bottom: 10px; }
+.ms-empty-sub { font-size: 12px; margin-top: 6px; }
+
+/* ── Products list ── */
+.ms-products-list { flex: 1; overflow-y: auto; max-height: 340px; }
+.ms-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f8fafc;
+  transition: background .15s;
+}
+.ms-product-row:hover { background: #f8fafc; }
+.ms-product-row:last-child { border-bottom: none; }
+.ms-product-emoji { font-size: 24px; width: 36px; text-align: center; flex-shrink: 0; }
+.ms-product-info { flex: 1; }
+.ms-product-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.ms-product-cat { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.ms-product-price { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.ms-product-price span { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+
+/* ── No shop state ── */
+.ms-no-shop {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.07);
+  padding: 52px 40px;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.ms-no-shop-icon { font-size: 52px; margin-bottom: 16px; }
+.ms-no-shop-title { font-size: 22px; font-weight: 800; color: var(--text); margin: 0 0 10px; }
+.ms-no-shop-sub { font-size: 14px; color: var(--text-muted); margin: 0 0 24px; line-height: 1.6; }
+.ms-no-shop-benefits { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 28px; }
+.ms-benefit { font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.ms-benefit-check { color: var(--accent); font-weight: 700; }
+.ms-register-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--accent); color: #fff;
+  border-radius: 12px; text-decoration: none;
+  font-size: 15px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16,185,129,.35);
+  transition: opacity .2s, transform .15s;
+}
+.ms-register-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .ms-grid { grid-template-columns: 1fr; }
+  .ms-header { padding: 16px 20px; }
+  .ms-no-shop { padding: 36px 24px; }
+}

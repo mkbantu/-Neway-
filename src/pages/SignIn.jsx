@@ -172,6 +172,20 @@ export default function SignIn() {
           </p>
         </div>
 
+        {/* Seller CTA */}
+        <div className="si-seller-cta">
+          <div className="si-seller-cta-inner">
+            <span className="si-seller-cta-icon">🏪</span>
+            <div>
+              <div className="si-seller-cta-title">Are you a market seller?</div>
+              <div className="si-seller-cta-sub">Register your stall and get your free online shop</div>
+            </div>
+            <Link to="/seller-register" className="si-seller-cta-btn">
+              Register shop →
+            </Link>
+          </div>
+        </div>
+
         {/* Footer */}
         <div className="si-footer">
           <Link to="/">← Continue browsing without an account</Link>
