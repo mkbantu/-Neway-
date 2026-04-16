@@ -34,6 +34,11 @@ export default function MyShop() {
   const [form, setForm] = useState({ name: '', category: '', price: '', emoji: '🛍️', photo: null })
   const [formError, setFormError] = useState('')
 
+  // ── Profile editing state ──
+  const [profileEditing, setProfileEditing] = useState(false)
+  const [profileDraft, setProfileDraft] = useState({ shopName: '', ownerName: '', category: '', phone: '', floor: '', stall: '' })
+  const [profileError, setProfileError] = useState('')
+
   if (!customer) return <Navigate to="/signin?from=/my-shop" replace />
 
   const phone = customer.phone.replace(/[\s+]/g, '')
@@ -126,6 +131,37 @@ export default function MyShop() {
     if (!window.confirm(`Remove "${name}"?`)) return
     removeSellerProduct(productId)
     showToast('🗑️ Product removed.')
+  }
+
+  function startEditProfile() {
+    setProfileDraft({
+      shopName:  sellerProfile.shopName  || '',
+      ownerName: sellerProfile.ownerName || '',
+      category:  sellerProfile.category  || '',
+      phone:     sellerProfile.phone     || '',
+      floor:     String(sellerProfile.floor || ''),
+      stall:     sellerProfile.stall     || '',
+    })
+    setProfileError('')
+    setProfileEditing(true)
+  }
+
+  function saveProfile(e) {
+    e.preventDefault()
+    if (!profileDraft.shopName.trim())  return setProfileError('Shop name is required.')
+    if (!profileDraft.category)         return setProfileError('Please select a category.')
+    if (!profileDraft.phone.trim())     return setProfileError('Phone number is required.')
+    if (!profileDraft.stall.trim())     return setProfileError('Stall number is required.')
+    updateSellerProfile(sellerProfile.id, {
+      shopName:  profileDraft.shopName.trim(),
+      ownerName: profileDraft.ownerName.trim(),
+      category:  profileDraft.category,
+      phone:     profileDraft.phone.trim(),
+      floor:     Number(profileDraft.floor) || sellerProfile.floor,
+      stall:     profileDraft.stall.trim(),
+    })
+    setProfileEditing(false)
+    showToast('✅ Shop profile updated!')
   }
 
   // ── Status screens for non-approved sellers ─────────────────────
@@ -350,28 +386,139 @@ export default function MyShop() {
         {/* ── PAGE: SETTINGS ── */}
         {page === 'settings' && (
           <div className="ms2-page">
-            <h2 className="ms2-page-title">Settings</h2>
+            <div className="ms2-page-header">
+              <h2 className="ms2-page-title">Settings</h2>
+              {!profileEditing && (
+                <button className="ms2-btn-primary" onClick={startEditProfile}>✏️ Edit Profile</button>
+              )}
+            </div>
+
             <div className="ms2-settings-grid">
-              <div className="ms2-settings-card">
+
+              {/* ── Shop Information card ── */}
+              <div className="ms2-settings-card" style={{ gridColumn: 'span 2' }}>
                 <h3>Shop Information</h3>
-                {[
-                  ['🏪 Shop name',   sellerProfile.shopName],
-                  ['👤 Owner',       sellerProfile.ownerName],
-                  ['🏷️ Category',    sellerProfile.category],
-                  ['📞 Phone',       sellerProfile.phone],
-                  ['🏢 Floor',       `Floor ${sellerProfile.floor}`],
-                  ['📍 Stall',       sellerProfile.stall],
-                  ['🏛️ Market',      myMarket?.name || sellerProfile.marketId],
-                  ['📌 Location',    myMarket?.location || '—'],
-                ].map(([label, value]) => (
-                  <div key={label} className="ms2-settings-row">
-                    <span className="ms2-settings-label">{label}</span>
-                    <span className="ms2-settings-value">{value}</span>
-                  </div>
-                ))}
-                <p style={{ fontSize: 12, color: '#aaa', marginTop: 16 }}>To update your shop details, contact your market admin.</p>
+
+                {!profileEditing ? (
+                  /* View mode */
+                  <>
+                    <div className="ms2-profile-view-grid">
+                      {[
+                        ['🏪', 'Shop name',  sellerProfile.shopName],
+                        ['👤', 'Owner name', sellerProfile.ownerName],
+                        ['🏷️', 'Category',   sellerProfile.category],
+                        ['📞', 'Phone',      sellerProfile.phone],
+                        ['🏢', 'Floor',      `Floor ${sellerProfile.floor}`],
+                        ['📍', 'Stall',      sellerProfile.stall],
+                        ['🏛️', 'Market',     myMarket?.name || sellerProfile.marketId],
+                        ['📌', 'Location',   myMarket?.location || '—'],
+                      ].map(([icon, label, value]) => (
+                        <div key={label} className="ms2-profile-view-item">
+                          <div className="ms2-profile-view-label">{icon} {label}</div>
+                          <div className="ms2-profile-view-value">{value}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <button className="ms2-btn-primary" style={{ marginTop: 18 }} onClick={startEditProfile}>
+                      ✏️ Edit shop details
+                    </button>
+                  </>
+                ) : (
+                  /* Edit mode */
+                  <form onSubmit={saveProfile} className="ms2-profile-edit-form">
+                    <div className="ms2-form-row">
+                      <div className="ms2-form-group">
+                        <label>🏪 Shop Name *</label>
+                        <input
+                          type="text"
+                          value={profileDraft.shopName}
+                          placeholder="e.g. Uwase Crafts"
+                          onChange={(e) => { setProfileDraft(d => ({ ...d, shopName: e.target.value })); setProfileError('') }}
+                        />
+                      </div>
+                      <div className="ms2-form-group">
+                        <label>👤 Owner Name</label>
+                        <input
+                          type="text"
+                          value={profileDraft.ownerName}
+                          placeholder="e.g. Uwase Clarisse"
+                          onChange={(e) => setProfileDraft(d => ({ ...d, ownerName: e.target.value }))}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="ms2-form-row">
+                      <div className="ms2-form-group">
+                        <label>🏷️ Category *</label>
+                        <select
+                          value={profileDraft.category}
+                          onChange={(e) => { setProfileDraft(d => ({ ...d, category: e.target.value })); setProfileError('') }}
+                        >
+                          <option value="">— Select category —</option>
+                          {PRODUCT_CATEGORIES.map((c) => (
+                            <option key={c} value={c}>{c}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="ms2-form-group">
+                        <label>📞 Phone *</label>
+                        <input
+                          type="tel"
+                          value={profileDraft.phone}
+                          placeholder="+250 7XX XXX XXX"
+                          onChange={(e) => { setProfileDraft(d => ({ ...d, phone: e.target.value })); setProfileError('') }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="ms2-form-row">
+                      <div className="ms2-form-group">
+                        <label>🏢 Floor</label>
+                        <input
+                          type="number"
+                          min="1"
+                          value={profileDraft.floor}
+                          placeholder="e.g. 2"
+                          onChange={(e) => setProfileDraft(d => ({ ...d, floor: e.target.value }))}
+                        />
+                      </div>
+                      <div className="ms2-form-group">
+                        <label>📍 Stall *</label>
+                        <input
+                          type="text"
+                          value={profileDraft.stall}
+                          placeholder="e.g. B-042"
+                          onChange={(e) => { setProfileDraft(d => ({ ...d, stall: e.target.value })); setProfileError('') }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="ms2-settings-readonly-row">
+                      <span>🏛️ Market</span>
+                      <span>{myMarket?.name || sellerProfile.marketId}</span>
+                    </div>
+                    <div className="ms2-settings-readonly-row" style={{ marginBottom: 16 }}>
+                      <span>📌 Location</span>
+                      <span>{myMarket?.location || '—'}</span>
+                    </div>
+
+                    {profileError && (
+                      <div className="ms2-profile-error">⚠️ {profileError}</div>
+                    )}
+
+                    <div className="ms2-modal-footer" style={{ paddingTop: 6 }}>
+                      <button type="button" className="ms2-btn-secondary" onClick={() => setProfileEditing(false)}>
+                        Cancel
+                      </button>
+                      <button type="submit" className="ms2-btn-primary">
+                        💾 Save changes
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
 
+              {/* ── Shop Cover Photo card ── */}
               <div className="ms2-settings-card">
                 <h3>Shop Cover Photo</h3>
                 <div
@@ -386,23 +533,15 @@ export default function MyShop() {
                   <label className="ms2-cover-upload-btn" htmlFor="ms2-cover-input-settings" title="Upload cover photo">
                     📷 {sellerProfile.shopPhoto ? 'Change' : 'Add photo'}
                   </label>
-                  <input
-                    id="ms2-cover-input-settings"
-                    type="file"
-                    accept="image/*"
-                    style={{ display: 'none' }}
-                    onChange={handleCoverPhotoChange}
-                  />
+                  <input id="ms2-cover-input-settings" type="file" accept="image/*" style={{ display: 'none' }} onChange={handleCoverPhotoChange} />
                   {sellerProfile.shopPhoto && (
-                    <button
-                      className="ms2-cover-remove-btn"
-                      onClick={() => { updateSellerProfile(sellerProfile.id, { shopPhoto: null }); showToast('Cover photo removed.') }}
-                    >✕ Remove</button>
+                    <button className="ms2-cover-remove-btn" onClick={() => { updateSellerProfile(sellerProfile.id, { shopPhoto: null }); showToast('Cover photo removed.') }}>✕ Remove</button>
                   )}
                 </div>
-                <p style={{ fontSize: 12, color: '#aaa', marginTop: 12 }}>This photo appears as the banner on your public shop page.</p>
+                <p style={{ fontSize: 12, color: '#aaa', marginTop: 12 }}>This photo appears as the hero banner on your public shop page.</p>
               </div>
 
+              {/* ── Quick Actions card ── */}
               <div className="ms2-settings-card">
                 <h3>Quick Actions</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -413,7 +552,11 @@ export default function MyShop() {
                   >
                     🔗 View public shop page
                   </Link>
-                  <button className="ms2-btn-primary" style={{ background: 'none', color: '#4CAF50', border: '1px solid #4CAF50' }} onClick={() => setPage('products')}>
+                  <button
+                    className="ms2-btn-primary"
+                    style={{ background: 'none', color: '#4CAF50', border: '1px solid #4CAF50' }}
+                    onClick={() => setPage('products')}
+                  >
                     📦 Manage products
                   </button>
                   <button className="ms2-logout-btn" style={{ width: '100%', padding: '10px', borderRadius: 8 }} onClick={logout}>
@@ -421,6 +564,7 @@ export default function MyShop() {
                   </button>
                 </div>
               </div>
+
             </div>
           </div>
         )}

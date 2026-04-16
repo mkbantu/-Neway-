@@ -223,6 +223,47 @@
 .ms2-status-card p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 24px; }
 .ms2-status-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 
+/* ── Profile view grid ── */
+.ms2-profile-view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0;
+}
+.ms2-profile-view-item {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.ms2-profile-view-item:nth-last-child(-n+2) { border-bottom: none; }
+.ms2-profile-view-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; margin-bottom: 3px; }
+.ms2-profile-view-value { font-size: 15px; font-weight: 600; color: #1a2332; }
+
+/* ── Profile edit form ── */
+.ms2-profile-edit-form { padding-top: 4px; }
+.ms2-settings-readonly-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 8px;
+}
+.ms2-settings-readonly-row span:last-child { font-weight: 600; color: #555; }
+.ms2-profile-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #c62828;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ── Settings grid span ── */
+.ms2-settings-grid [style*="span 2"] { grid-column: span 2; }
+
 /* ── Shop cover photo banner ── */
 .ms2-cover-wrap {
   position: relative;
