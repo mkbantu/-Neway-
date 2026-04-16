@@ -6,9 +6,10 @@ import {
 } from '../data/markets'
 
 // ── Initial state ──────────────────────────────────────────────
-const initialMarkets = marketsData
-  ? Object.values(marketsData).map((m) => ({ ...m, status: m.id === 'rubavu' ? 'live' : 'soon' }))
-  : []
+const initialMarkets = Object.values(marketsData).map((m) => ({
+  ...m,
+  status: m.id === 'rubavu' ? 'live' : 'soon',
+}))
 
 const initialSellers = (sellersData || []).map((s) => ({ ...s, status: 'approved' }))
 
@@ -20,11 +21,28 @@ const initialApprovals = [
   { id: 'p3', shopName: 'TechFix Pro',   ownerName: 'Thierry Gatabazi',  category: 'Phone Accessories', marketId: 'rubavu', floor: 2, stall: 'B-077', phone: '+250 733 005 006', submitted: '6 hrs ago' },
 ]
 
-// ── Load / save helpers ────────────────────────────────────────
+// ── Version guard — bump this whenever initial data shape changes ──
+const DATA_VERSION = '1.2'
+
+function clearStaleStorage() {
+  const stored = localStorage.getItem('bm_version')
+  if (stored !== DATA_VERSION) {
+    ;['bm_markets', 'bm_sellers', 'bm_products', 'bm_approvals'].forEach(
+      (k) => localStorage.removeItem(k)
+    )
+    localStorage.setItem('bm_version', DATA_VERSION)
+  }
+}
+clearStaleStorage()
+
 function load(key, fallback) {
   try {
     const raw = localStorage.getItem(key)
-    return raw ? JSON.parse(raw) : fallback
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw)
+    // Never return an empty array — always fall back to seed data
+    if (Array.isArray(parsed) && parsed.length === 0) return fallback
+    return parsed
   } catch { return fallback }
 }
 function save(key, value) {

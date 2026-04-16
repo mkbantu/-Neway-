@@ -8,6 +8,24 @@ export const markets = {
     openedDate: 'December 2025',
     managedBy: 'RICO Ltd',
   },
+  nyabugogo: {
+    id: 'nyabugogo',
+    name: 'Nyabugogo Market',
+    location: 'Kigali, Kigali City',
+    floors: 3,
+    totalStalls: 900,
+    openedDate: null,
+    managedBy: null,
+  },
+  kimironko: {
+    id: 'kimironko',
+    name: 'Kimironko Market',
+    location: 'Kigali, Kigali City',
+    floors: 2,
+    totalStalls: 600,
+    openedDate: null,
+    managedBy: null,
+  },
 }
 
 export const categories = [
