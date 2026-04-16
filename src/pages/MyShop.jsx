@@ -26,7 +26,7 @@ function Toast({ msg }) {
 
 export default function MyShop() {
   const { customer, logout } = useCustomer()
-  const { sellers, products, approvals, markets, addSellerProduct, removeSellerProduct } = useApp()
+  const { sellers, products, approvals, markets, addSellerProduct, removeSellerProduct, updateSellerProfile } = useApp()
 
   const [page, setPage] = useState('overview')
   const [toast, setToast] = useState('')
@@ -91,6 +91,35 @@ export default function MyShop() {
     })
     setShowModal(false)
     showToast('✅ Product added successfully!')
+  }
+
+  function handleCoverPhotoChange(e) {
+    const file = e.target.files[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (evt) => {
+      const img = new Image()
+      img.onload = () => {
+        const W = 1200, H = 400
+        const canvas = document.createElement('canvas')
+        canvas.width = W; canvas.height = H
+        const ctx = canvas.getContext('2d')
+        // Fill with fallback color first
+        ctx.fillStyle = '#1b5e20'
+        ctx.fillRect(0, 0, W, H)
+        // Center-crop the image into banner dimensions
+        const srcRatio = img.width / img.height
+        const dstRatio = W / H
+        let sx = 0, sy = 0, sw = img.width, sh = img.height
+        if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2 }
+        else                     { sh = img.width / dstRatio;  sy = (img.height - sh) / 2 }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H)
+        updateSellerProfile(sellerProfile.id, { shopPhoto: canvas.toDataURL('image/jpeg', 0.80) })
+        showToast('✅ Cover photo updated!')
+      }
+      img.src = evt.target.result
+    }
+    reader.readAsDataURL(file)
   }
 
   function handleRemoveProduct(productId, name) {
@@ -177,6 +206,32 @@ export default function MyShop() {
         {page === 'overview' && (
           <div className="ms2-page">
             <h2 className="ms2-page-title">Dashboard Overview</h2>
+
+            {/* ── Shop cover photo banner ── */}
+            <div className="ms2-cover-wrap" style={sellerProfile.shopPhoto ? { backgroundImage: `url(${sellerProfile.shopPhoto})` } : {}}>
+              {!sellerProfile.shopPhoto && (
+                <div className="ms2-cover-default">
+                  <span className="ms2-cover-initial">{sellerProfile.shopName.charAt(0)}</span>
+                  <span className="ms2-cover-name">{sellerProfile.shopName}</span>
+                </div>
+              )}
+              <label className="ms2-cover-upload-btn" htmlFor="ms2-cover-input" title="Upload cover photo">
+                📷 {sellerProfile.shopPhoto ? 'Change cover' : 'Add cover photo'}
+              </label>
+              <input
+                id="ms2-cover-input"
+                type="file"
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={handleCoverPhotoChange}
+              />
+              {sellerProfile.shopPhoto && (
+                <button
+                  className="ms2-cover-remove-btn"
+                  onClick={() => { updateSellerProfile(sellerProfile.id, { shopPhoto: null }); showToast('Cover photo removed.') }}
+                >✕ Remove</button>
+              )}
+            </div>
 
             <div className="ms2-stats-grid">
               {stats.map((s) => (
@@ -315,6 +370,37 @@ export default function MyShop() {
                   </div>
                 ))}
                 <p style={{ fontSize: 12, color: '#aaa', marginTop: 16 }}>To update your shop details, contact your market admin.</p>
+              </div>
+
+              <div className="ms2-settings-card">
+                <h3>Shop Cover Photo</h3>
+                <div
+                  className="ms2-cover-wrap ms2-cover-wrap-sm"
+                  style={sellerProfile.shopPhoto ? { backgroundImage: `url(${sellerProfile.shopPhoto})` } : {}}
+                >
+                  {!sellerProfile.shopPhoto && (
+                    <div className="ms2-cover-default">
+                      <span className="ms2-cover-initial" style={{ fontSize: 28 }}>{sellerProfile.shopName.charAt(0)}</span>
+                    </div>
+                  )}
+                  <label className="ms2-cover-upload-btn" htmlFor="ms2-cover-input-settings" title="Upload cover photo">
+                    📷 {sellerProfile.shopPhoto ? 'Change' : 'Add photo'}
+                  </label>
+                  <input
+                    id="ms2-cover-input-settings"
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={handleCoverPhotoChange}
+                  />
+                  {sellerProfile.shopPhoto && (
+                    <button
+                      className="ms2-cover-remove-btn"
+                      onClick={() => { updateSellerProfile(sellerProfile.id, { shopPhoto: null }); showToast('Cover photo removed.') }}
+                    >✕ Remove</button>
+                  )}
+                </div>
+                <p style={{ fontSize: 12, color: '#aaa', marginTop: 12 }}>This photo appears as the banner on your public shop page.</p>
               </div>
 
               <div className="ms2-settings-card">

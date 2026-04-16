@@ -82,6 +82,25 @@
 /* ── Hero ── */
 .stp-hero {
   background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+}
+/* When seller has uploaded a cover photo */
+.stp-hero.stp-hero-photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.stp-hero.stp-hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27,94,32,0.72) 0%, rgba(46,125,50,0.60) 100%);
+  z-index: 0;
+}
+.stp-hero.stp-hero-photo .stp-hero-content {
+  position: relative;
+  z-index: 1;
+}
+.stp-hero {
   padding: 100px 40px 60px;
   color: white;
   text-align: center;

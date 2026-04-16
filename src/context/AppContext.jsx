@@ -89,6 +89,10 @@ export function AppProvider({ children }) {
   }
 
   // ── Sellers ──
+  function updateSellerProfile(id, data) {
+    const next = sellers.map((s) => s.id === id ? { ...s, ...data } : s)
+    setSellers(next); save('bm_sellers', next)
+  }
   function suspendSeller(id) {
     const next = sellers.map((s) => s.id === id ? { ...s, status: 'suspended' } : s)
     setSellers(next); save('bm_sellers', next)
@@ -180,7 +184,7 @@ export function AppProvider({ children }) {
   const value = {
     markets, sellers, products, approvals, marketPasswords,
     addMarket, updateMarket, removeMarket, setMarketStatus,
-    suspendSeller, reinstateSeller, removeSeller,
+    suspendSeller, reinstateSeller, removeSeller, updateSellerProfile,
     approveApplication, rejectApplication, submitSellerApplication,
     addSellerProduct, removeSellerProduct,
     updateMarketPassword,

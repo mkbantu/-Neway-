@@ -78,7 +78,11 @@ export default function SellerPage() {
       </header>
 
       {/* ── Hero ── */}
-      <section id="home" className="stp-hero">
+      <section
+        id="home"
+        className={`stp-hero${seller.shopPhoto ? ' stp-hero-photo' : ''}`}
+        style={seller.shopPhoto ? { backgroundImage: `url(${seller.shopPhoto})` } : {}}
+      >
         <div className="stp-hero-content">
           <div className="stp-hero-meta">
             📍 {market.name} &nbsp;·&nbsp; Floor {seller.floor} · Stall {seller.stall}
