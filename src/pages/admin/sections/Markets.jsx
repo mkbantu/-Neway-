@@ -1,37 +1,25 @@
 import { useState } from 'react'
+import { useApp } from '../../../context/AppContext'
 
-const initialMarkets = [
-  { id: 1, name: 'Rubavu Modern Market', location: 'Gisenyi, Western Province', floors: 4, stalls: 1500, sellers: 12, status: 'live',  manager: 'RICO Ltd',  since: 'Dec 2025' },
-  { id: 2, name: 'Nyabugogo Market',     location: 'Kigali, Kigali City',       floors: 3, stalls: 900,  sellers: 0,  status: 'soon',  manager: '—',         since: '—'        },
-  { id: 3, name: 'Kimironko Market',     location: 'Kigali, Kigali City',       floors: 2, stalls: 600,  sellers: 0,  status: 'soon',  manager: '—',         since: '—'        },
-]
-
-const blank = { name: '', location: '', floors: '', stalls: '', manager: '', status: 'soon' }
+const blank = { name: '', location: '', floors: '', totalStalls: '', managedBy: '', status: 'soon' }
 
 export default function Markets() {
-  const [markets, setMarkets] = useState(initialMarkets)
+  const { markets, sellers, addMarket, updateMarket, removeMarket, setMarketStatus } = useApp()
   const [showModal, setShowModal] = useState(false)
   const [form, setForm] = useState(blank)
   const [editId, setEditId] = useState(null)
 
   function openAdd() { setForm(blank); setEditId(null); setShowModal(true) }
   function openEdit(m) {
-    setForm({ name: m.name, location: m.location, floors: m.floors, stalls: m.stalls, manager: m.manager, status: m.status })
-    setEditId(m.id)
-    setShowModal(true)
+    setForm({ name: m.name, location: m.location, floors: m.floors || '', totalStalls: m.totalStalls || '', managedBy: m.managedBy || '', status: m.status })
+    setEditId(m.id); setShowModal(true)
   }
   function save() {
     if (!form.name || !form.location) return
-    if (editId) {
-      setMarkets(markets.map(m => m.id === editId ? { ...m, ...form, floors: Number(form.floors), stalls: Number(form.stalls) } : m))
-    } else {
-      setMarkets([...markets, { ...form, id: Date.now(), sellers: 0, since: 'Pending', floors: Number(form.floors), stalls: Number(form.stalls) }])
-    }
+    const data = { ...form, floors: Number(form.floors) || 0, totalStalls: Number(form.totalStalls) || 0 }
+    if (editId) updateMarket(editId, data)
+    else addMarket(data)
     setShowModal(false)
-  }
-  function remove(id) { setMarkets(markets.filter(m => m.id !== id)) }
-  function toggleStatus(id) {
-    setMarkets(markets.map(m => m.id === id ? { ...m, status: m.status === 'live' ? 'soon' : 'live' } : m))
   }
 
   return (
@@ -44,7 +32,6 @@ export default function Markets() {
       </div>
 
       <div className="admin-page">
-        {/* Summary row */}
         <div className="admin-stats-grid">
           <div className="admin-stat-card">
             <div className="admin-stat-icon green">🏪</div>
@@ -56,15 +43,14 @@ export default function Markets() {
           </div>
           <div className="admin-stat-card">
             <div className="admin-stat-icon blue">🏢</div>
-            <div><div className="admin-stat-val">{markets.reduce((s,m)=>s+m.stalls,0).toLocaleString()}</div><div className="admin-stat-lab">Total stalls</div></div>
+            <div><div className="admin-stat-val">{markets.reduce((s, m) => s + (m.totalStalls || 0), 0).toLocaleString()}</div><div className="admin-stat-lab">Total stalls</div></div>
           </div>
           <div className="admin-stat-card">
             <div className="admin-stat-icon purple">👤</div>
-            <div><div className="admin-stat-val">{markets.reduce((s,m)=>s+m.sellers,0)}</div><div className="admin-stat-lab">Total sellers online</div></div>
+            <div><div className="admin-stat-val">{sellers.filter(s => s.status === 'approved').length}</div><div className="admin-stat-lab">Approved sellers</div></div>
           </div>
         </div>
 
-        {/* Market cards */}
         <div className="admin-card">
           <div className="admin-card-header">
             <span className="admin-card-title">All markets ({markets.length})</span>
@@ -73,51 +59,47 @@ export default function Markets() {
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Market</th>
-                  <th>Location</th>
-                  <th>Floors</th>
-                  <th>Stalls</th>
-                  <th>Sellers</th>
-                  <th>Manager</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th>Market</th><th>Location</th><th>Floors</th><th>Stalls</th>
+                  <th>Sellers</th><th>Manager</th><th>Status</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {markets.map(m => (
-                  <tr key={m.id}>
-                    <td style={{ fontWeight: 600 }}>{m.name}</td>
-                    <td style={{ color: 'var(--text-muted)' }}>📍 {m.location}</td>
-                    <td>{m.floors || '—'}</td>
-                    <td>{m.stalls ? m.stalls.toLocaleString() : '—'}</td>
-                    <td>{m.sellers}</td>
-                    <td>{m.manager}</td>
-                    <td>
-                      <span className={`badge ${m.status === 'live' ? 'badge-green' : 'badge-amber'}`}>
-                        {m.status === 'live' ? '● Live' : '⏳ Soon'}
-                      </span>
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', gap: 6 }}>
-                        <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => openEdit(m)}>Edit</button>
-                        <button
-                          className={`admin-btn admin-btn-sm ${m.status === 'live' ? 'admin-btn-danger' : 'admin-btn-success'}`}
-                          onClick={() => toggleStatus(m.id)}
-                        >
-                          {m.status === 'live' ? 'Set offline' : 'Go live'}
-                        </button>
-                        <button className="admin-btn admin-btn-danger admin-btn-sm" onClick={() => remove(m.id)}>✕</button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                {markets.map(m => {
+                  const sellerCount = sellers.filter(s => s.marketId === m.id && s.status === 'approved').length
+                  return (
+                    <tr key={m.id}>
+                      <td style={{ fontWeight: 600 }}>{m.name}</td>
+                      <td style={{ color: 'var(--text-muted)' }}>📍 {m.location}</td>
+                      <td>{m.floors || '—'}</td>
+                      <td>{m.totalStalls ? m.totalStalls.toLocaleString() : '—'}</td>
+                      <td>{sellerCount}</td>
+                      <td>{m.managedBy || '—'}</td>
+                      <td>
+                        <span className={`badge ${m.status === 'live' ? 'badge-green' : 'badge-amber'}`}>
+                          {m.status === 'live' ? '● Live' : '⏳ Soon'}
+                        </span>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', gap: 6 }}>
+                          <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => openEdit(m)}>Edit</button>
+                          <button
+                            className={`admin-btn admin-btn-sm ${m.status === 'live' ? 'admin-btn-danger' : 'admin-btn-success'}`}
+                            onClick={() => setMarketStatus(m.id, m.status === 'live' ? 'soon' : 'live')}
+                          >
+                            {m.status === 'live' ? 'Set offline' : 'Go live'}
+                          </button>
+                          <button className="admin-btn admin-btn-danger admin-btn-sm" onClick={() => removeMarket(m.id)}>✕</button>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      {/* Modal */}
       {showModal && (
         <div className="admin-modal-overlay" onClick={() => setShowModal(false)}>
           <div className="admin-modal" onClick={e => e.stopPropagation()}>
@@ -129,31 +111,31 @@ export default function Markets() {
               <div className="admin-form-row">
                 <div className="admin-field">
                   <label className="admin-label">Market name *</label>
-                  <input className="admin-input" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="e.g. Rubavu Modern Market" />
+                  <input className="admin-input" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="e.g. Rubavu Modern Market" />
                 </div>
                 <div className="admin-field">
                   <label className="admin-label">Location *</label>
-                  <input className="admin-input" value={form.location} onChange={e => setForm({...form, location: e.target.value})} placeholder="City, Province" />
+                  <input className="admin-input" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} placeholder="City, Province" />
                 </div>
               </div>
               <div className="admin-form-row">
                 <div className="admin-field">
                   <label className="admin-label">Number of floors</label>
-                  <input className="admin-input" type="number" min="1" value={form.floors} onChange={e => setForm({...form, floors: e.target.value})} placeholder="4" />
+                  <input className="admin-input" type="number" min="1" value={form.floors} onChange={e => setForm({ ...form, floors: e.target.value })} placeholder="4" />
                 </div>
                 <div className="admin-field">
                   <label className="admin-label">Total stalls</label>
-                  <input className="admin-input" type="number" min="1" value={form.stalls} onChange={e => setForm({...form, stalls: e.target.value})} placeholder="1500" />
+                  <input className="admin-input" type="number" min="1" value={form.totalStalls} onChange={e => setForm({ ...form, totalStalls: e.target.value })} placeholder="1500" />
                 </div>
               </div>
               <div className="admin-form-row">
                 <div className="admin-field">
                   <label className="admin-label">Market manager / Authority</label>
-                  <input className="admin-input" value={form.manager} onChange={e => setForm({...form, manager: e.target.value})} placeholder="e.g. RICO Ltd" />
+                  <input className="admin-input" value={form.managedBy} onChange={e => setForm({ ...form, managedBy: e.target.value })} placeholder="e.g. RICO Ltd" />
                 </div>
                 <div className="admin-field">
                   <label className="admin-label">Status</label>
-                  <select className="admin-select" value={form.status} onChange={e => setForm({...form, status: e.target.value})}>
+                  <select className="admin-select" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
                     <option value="soon">Coming soon</option>
                     <option value="live">Live</option>
                   </select>
@@ -162,9 +144,7 @@ export default function Markets() {
             </div>
             <div className="admin-modal-footer">
               <button className="admin-btn admin-btn-ghost" onClick={() => setShowModal(false)}>Cancel</button>
-              <button className="admin-btn admin-btn-primary" onClick={save}>
-                {editId ? 'Save changes' : 'Create market'}
-              </button>
+              <button className="admin-btn admin-btn-primary" onClick={save}>{editId ? 'Save changes' : 'Create market'}</button>
             </div>
           </div>
         </div>

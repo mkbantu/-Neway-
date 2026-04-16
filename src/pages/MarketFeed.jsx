@@ -1,21 +1,24 @@
 import { useState, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import { markets, sellers, products, categories } from '../data/markets'
+import { categories } from '../data/markets'
+import { useApp } from '../context/AppContext'
 import { BrandName } from '../context/PlatformContext'
 import '../App.css'
 import './MarketFeed.css'
 
 export default function MarketFeed() {
   const { marketId } = useParams()
-  const market = markets[marketId]
+  const { markets: allMarkets, sellers, products } = useApp()
+  const market = allMarkets.find((m) => m.id === marketId)
 
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
   const [activeFloor, setActiveFloor] = useState('All')
 
-  const marketSellers = sellers.filter((s) => s.marketId === marketId)
+  // Only show approved sellers and their products
+  const marketSellers = sellers.filter((s) => s.marketId === marketId && s.status === 'approved')
   const sellerMap = Object.fromEntries(marketSellers.map((s) => [s.id, s]))
-  const marketProducts = products.filter((p) => p.marketId === marketId)
+  const marketProducts = products.filter((p) => p.marketId === marketId && sellerMap[p.sellerId])
 
   const filtered = useMemo(() => {
     return marketProducts.filter((p) => {

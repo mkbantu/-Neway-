@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { BrandName, usePlatform } from '../context/PlatformContext'
+import { useApp } from '../context/AppContext'
 import '../App.css'
 
 export default function Home() {
   const { settings } = usePlatform()
+  const { markets, sellers } = useApp()
   return (
     <div>
       {/* ── Navbar ── */}
@@ -82,46 +84,41 @@ export default function Home() {
             <p>Explore verified sellers in Rwanda&apos;s modern markets.</p>
           </div>
           <div className="markets-grid">
-            <div className="market-card">
-              <div className="market-thumb live">
-                <div>
-                  <span className="market-badge live-badge">Live</span>
-                  <div className="market-thumb-name">Rubavu Modern Market</div>
-                </div>
-              </div>
-              <div className="market-body">
-                <div className="market-location">📍 Gisenyi, Western Province</div>
-                <div className="market-meta">
-                  <span>🏪 1,500 stalls</span>
-                  <span>🏢 4 floors</span>
-                </div>
-                <Link to="/markets/rubavu" className="btn btn-dark" style={{ width: '100%', borderRadius: 12 }}>
-                  Browse sellers
-                </Link>
-              </div>
-            </div>
-            {[
-              { name: 'Nyabugogo Market', loc: 'Kigali, Kigali City' },
-              { name: 'Kimironko Market', loc: 'Kigali, Kigali City' },
-            ].map((m) => (
-              <div className="market-card dashed" key={m.name}>
-                <div className="market-thumb soon">
-                  <div>
-                    <span className="market-badge soon-badge">Coming soon</span>
-                    <div className="market-thumb-name">{m.name}</div>
+            {markets.map((m) => {
+              const isLive = m.status === 'live'
+              const sellerCount = sellers.filter(
+                (s) => s.marketId === m.id && s.status === 'approved'
+              ).length
+              return (
+                <div className={`market-card ${!isLive ? 'dashed' : ''}`} key={m.id}>
+                  <div className={`market-thumb ${isLive ? 'live' : 'soon'}`}>
+                    <div>
+                      <span className={`market-badge ${isLive ? 'live-badge' : 'soon-badge'}`}>
+                        {isLive ? 'Live' : 'Coming soon'}
+                      </span>
+                      <div className="market-thumb-name">{m.name}</div>
+                    </div>
+                  </div>
+                  <div className="market-body">
+                    <div className="market-location">📍 {m.location}</div>
+                    <div className="market-meta">
+                      {m.totalStalls && <span>🏪 {m.totalStalls.toLocaleString()} stalls</span>}
+                      {m.floors && <span>🏢 {m.floors} floors</span>}
+                      {sellerCount > 0 && <span>👤 {sellerCount} sellers</span>}
+                    </div>
+                    {isLive ? (
+                      <Link to={`/markets/${m.id}`} className="btn btn-dark" style={{ width: '100%', borderRadius: 12 }}>
+                        Browse sellers
+                      </Link>
+                    ) : (
+                      <button className="btn btn-ghost" style={{ width: '100%', borderRadius: 12 }} disabled>
+                        Not yet available
+                      </button>
+                    )}
                   </div>
                 </div>
-                <div className="market-body">
-                  <div className="market-location">📍 {m.loc}</div>
-                  <div className="market-meta">
-                    <span style={{ color: '#d1d5db' }}>Not yet available</span>
-                  </div>
-                  <button className="btn btn-ghost" style={{ width: '100%', borderRadius: 12 }} disabled>
-                    Not yet available
-                  </button>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>

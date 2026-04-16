@@ -1,10 +1,15 @@
+import { useApp } from '../../../context/AppContext'
+
 export default function Dashboard({ onNavigate }) {
+  const { markets, sellers, products, approvals } = useApp()
+  const totalStalls = markets.reduce((s, m) => s + (m.totalStalls || 0), 0)
+
   const stats = [
-    { icon: '🏪', label: 'Markets live',       value: 1,   trend: '+1 this month', trendType: 'up',   color: 'green'  },
-    { icon: '👤', label: 'Total sellers',       value: 12,  trend: '+4 this week',  trendType: 'up',   color: 'blue'   },
-    { icon: '📦', label: 'Products listed',     value: 36,  trend: '+12 this week', trendType: 'up',   color: 'purple' },
-    { icon: '✅', label: 'Pending approvals',   value: 3,   trend: 'Needs review',  trendType: 'warn', color: 'amber'  },
-    { icon: '🏢', label: 'Total stalls',        value: '1,500', trend: 'Rubavu market', trendType: 'up', color: 'green' },
+    { icon: '🏪', label: 'Markets live',     value: markets.filter(m => m.status === 'live').length, trend: `${markets.length} total`, trendType: 'up', color: 'green' },
+    { icon: '👤', label: 'Total sellers',    value: sellers.filter(s => s.status === 'approved').length, trend: `${sellers.length} registered`, trendType: 'up', color: 'blue' },
+    { icon: '📦', label: 'Products listed',  value: products.length, trend: `across ${markets.filter(m => m.status === 'live').length} markets`, trendType: 'up', color: 'purple' },
+    { icon: '✅', label: 'Pending approvals',value: approvals.length, trend: approvals.length > 0 ? 'Needs review' : 'All clear', trendType: approvals.length > 0 ? 'warn' : 'up', color: 'amber' },
+    { icon: '🏢', label: 'Total stalls',     value: totalStalls.toLocaleString(), trend: `${markets.length} market(s)`, trendType: 'up', color: 'green' },
   ]
 
   const activity = [
@@ -95,14 +100,12 @@ export default function Dashboard({ onNavigate }) {
                 <span className="admin-card-title">Markets status</span>
               </div>
               <div style={{ padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {[
-                  { name: 'Rubavu Modern Market', status: 'Live',        color: 'green'  },
-                  { name: 'Nyabugogo Market',      status: 'Coming soon', color: 'amber'  },
-                  { name: 'Kimironko Market',      status: 'Coming soon', color: 'amber'  },
-                ].map((m) => (
-                  <div key={m.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                {markets.map((m) => (
+                  <div key={m.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
                     <span style={{ color: 'var(--text)', fontWeight: 500 }}>{m.name}</span>
-                    <span className={`badge badge-${m.color}`}>{m.status}</span>
+                    <span className={`badge ${m.status === 'live' ? 'badge-green' : 'badge-amber'}`}>
+                      {m.status === 'live' ? 'Live' : 'Coming soon'}
+                    </span>
                   </div>
                 ))}
               </div>
