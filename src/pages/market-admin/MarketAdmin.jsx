@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
+import { getMarketSession } from './MarketAdminLogin'
 import MarketAdminLayout from './MarketAdminLayout'
 import MADashboard  from './sections/MADashboard'
 import MASellers    from './sections/MASellers'
@@ -14,6 +15,9 @@ export default function MarketAdmin() {
   const [page, setPage] = useState('dashboard')
 
   if (!market) return <Navigate to="/admin" replace />
+
+  // Auth guard — must have a valid session for this market
+  if (!getMarketSession(marketId)) return <Navigate to="/market-admin" replace />
 
   const pages = {
     dashboard: <MADashboard  market={market} onNavigate={setPage} />,

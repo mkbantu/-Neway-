@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BrandName } from '../../context/PlatformContext'
 import { useApp } from '../../context/AppContext'
+import { clearMarketSession } from './MarketAdminLogin'
 import '../admin/admin.css'
 import './market-admin.css'
 
@@ -15,7 +16,13 @@ const navItems = [
 
 export default function MarketAdminLayout({ market, page, onNavigate, children }) {
   const { approvals } = useApp()
+  const navigate = useNavigate()
   const marketApprovals = approvals.filter((a) => a.marketId === market.id)
+
+  function handleLogout() {
+    clearMarketSession()
+    navigate('/market-admin')
+  }
 
   return (
     <div className="admin-shell">
@@ -68,6 +75,28 @@ export default function MarketAdminLayout({ market, page, onNavigate, children }
               <div className="admin-user-role">{market.name}</div>
             </div>
           </div>
+          <button
+            onClick={handleLogout}
+            style={{
+              marginTop: 10,
+              width: '100%',
+              padding: '8px 12px',
+              background: 'rgba(239,68,68,.15)',
+              border: '1px solid rgba(239,68,68,.25)',
+              borderRadius: 8,
+              color: '#fca5a5',
+              fontSize: 12,
+              fontWeight: 600,
+              cursor: 'pointer',
+              textAlign: 'left',
+              fontFamily: 'inherit',
+              transition: 'background .2s',
+            }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(239,68,68,.25)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'rgba(239,68,68,.15)'}
+          >
+            🚪 Sign out
+          </button>
         </div>
       </aside>
 

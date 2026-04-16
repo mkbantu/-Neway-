@@ -1,0 +1,232 @@
+/* ── Login shell ── */
+.mal-shell {
+  min-height: 100vh;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+}
+
+/* ── Header ── */
+.mal-header {
+  background: var(--brand);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.mal-header a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+.mal-header-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255,255,255,.18);
+}
+.mal-header-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* ── Body ── */
+.mal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* ── Card ── */
+.mal-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 40px rgba(0,0,0,.10);
+  padding: 40px;
+  width: 100%;
+  max-width: 700px;
+}
+.mal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.mal-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 28px;
+}
+
+/* ── Market cards ── */
+.mal-markets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.mal-market-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mal-market-card:hover {
+  border-color: var(--accent);
+  background: #f0fdf4;
+}
+.mal-market-card.selected {
+  border-color: var(--accent);
+  background: #f0fdf4;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.15);
+}
+.mal-market-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.mal-market-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.mal-market-loc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.mal-market-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  width: fit-content;
+}
+.mal-market-badge.live  { background: #dcfce7; color: #16a34a; }
+.mal-market-badge.soon  { background: #fef3c7; color: #d97706; }
+
+/* ── Password form ── */
+.mal-form {
+  margin-top: 28px;
+  animation: malSlideIn .25s ease;
+}
+@keyframes malSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mal-form-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.mal-form-divider::before,
+.mal-form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+.mal-form-divider strong { color: var(--text); }
+
+.mal-field { margin-bottom: 4px; }
+.mal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.mal-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: var(--font);
+  background: #f8fafc;
+  color: var(--text);
+  transition: border-color .2s, background .2s;
+  box-sizing: border-box;
+}
+.mal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+.mal-input.error { border-color: #ef4444; }
+
+.mal-error-msg {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ef4444;
+}
+
+.mal-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  letter-spacing: .01em;
+}
+.mal-btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+.mal-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.mal-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+.mal-hint code {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* ── Footer links ── */
+.mal-footer {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.mal-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.mal-footer a:hover { text-decoration: underline; }
+.mal-footer-sep { color: #cbd5e1; }

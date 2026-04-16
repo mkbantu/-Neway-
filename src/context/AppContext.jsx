@@ -21,6 +21,12 @@ const initialApprovals = [
   { id: 'p3', shopName: 'TechFix Pro',   ownerName: 'Thierry Gatabazi',  category: 'Phone Accessories', marketId: 'rubavu', floor: 2, stall: 'B-077', phone: '+250 733 005 006', submitted: '6 hrs ago' },
 ]
 
+// Default per-market passwords — keys are market ids
+const initialPasswords = Object.values(marketsData).reduce((acc, m) => {
+  acc[m.id] = 'admin123'
+  return acc
+}, {})
+
 // ── Version guard — bump this whenever initial data shape changes ──
 const DATA_VERSION = '1.2'
 
@@ -53,10 +59,17 @@ function save(key, value) {
 const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
-  const [markets,   setMarkets]   = useState(() => load('bm_markets',   initialMarkets))
-  const [sellers,   setSellers]   = useState(() => load('bm_sellers',   initialSellers))
-  const [products,  setProducts]  = useState(() => load('bm_products',  initialProducts))
-  const [approvals, setApprovals] = useState(() => load('bm_approvals', initialApprovals))
+  const [markets,         setMarkets]         = useState(() => load('bm_markets',   initialMarkets))
+  const [sellers,         setSellers]         = useState(() => load('bm_sellers',   initialSellers))
+  const [products,        setProducts]        = useState(() => load('bm_products',  initialProducts))
+  const [approvals,       setApprovals]       = useState(() => load('bm_approvals', initialApprovals))
+  const [marketPasswords, setMarketPasswords] = useState(() => {
+    try {
+      const raw = localStorage.getItem('bm_passwords')
+      if (!raw) return initialPasswords
+      return { ...initialPasswords, ...JSON.parse(raw) }
+    } catch { return initialPasswords }
+  })
 
   // ── Markets ──
   function addMarket(data) {
@@ -117,11 +130,19 @@ export function AppProvider({ children }) {
     setApprovals(next); save('bm_approvals', next)
   }
 
+  // ── Market passwords ──
+  function updateMarketPassword(marketId, newPassword) {
+    const next = { ...marketPasswords, [marketId]: newPassword }
+    setMarketPasswords(next)
+    try { localStorage.setItem('bm_passwords', JSON.stringify(next)) } catch {}
+  }
+
   const value = {
-    markets, sellers, products, approvals,
+    markets, sellers, products, approvals, marketPasswords,
     addMarket, updateMarket, removeMarket, setMarketStatus,
     suspendSeller, reinstateSeller, removeSeller,
     approveApplication, rejectApplication,
+    updateMarketPassword,
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
