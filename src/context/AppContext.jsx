@@ -148,6 +148,27 @@ export function AppProvider({ children }) {
     return { success: true, id: newApp.id }
   }
 
+  // ── Seller product management ──
+  function addSellerProduct(data) {
+    const newProduct = {
+      id: Date.now(),
+      sellerId: data.sellerId,
+      marketId: data.marketId,
+      name: data.name,
+      category: data.category,
+      price: Number(data.price),
+      emoji: data.emoji || '🛍️',
+      tags: [data.category.toLowerCase()],
+    }
+    const next = [...products, newProduct]
+    setProducts(next); save('bm_products', next)
+    return newProduct
+  }
+  function removeSellerProduct(productId) {
+    const next = products.filter((p) => p.id !== productId)
+    setProducts(next); save('bm_products', next)
+  }
+
   // ── Market passwords ──
   function updateMarketPassword(marketId, newPassword) {
     const next = { ...marketPasswords, [marketId]: newPassword }
@@ -160,6 +181,7 @@ export function AppProvider({ children }) {
     addMarket, updateMarket, removeMarket, setMarketStatus,
     suspendSeller, reinstateSeller, removeSeller,
     approveApplication, rejectApplication, submitSellerApplication,
+    addSellerProduct, removeSellerProduct,
     updateMarketPassword,
   }
 
