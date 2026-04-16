@@ -17,13 +17,17 @@ export default function MarketFeed() {
   const [activeFloor, setActiveFloor] = useState('All')
 
   // Only show approved sellers and their products
+  // — use String() keys so numeric IDs (seed data: 1-12) and
+  //   Date.now() IDs (newly approved sellers) both look up correctly
   const marketSellers = sellers.filter((s) => s.marketId === marketId && s.status === 'approved')
-  const sellerMap = Object.fromEntries(marketSellers.map((s) => [s.id, s]))
-  const marketProducts = products.filter((p) => p.marketId === marketId && sellerMap[p.sellerId])
+  const sellerMap = Object.fromEntries(marketSellers.map((s) => [String(s.id), s]))
+  const marketProducts = products.filter(
+    (p) => p.marketId === marketId && sellerMap[String(p.sellerId)]
+  )
 
   const filtered = useMemo(() => {
     return marketProducts.filter((p) => {
-      const seller = sellerMap[p.sellerId]
+      const seller = sellerMap[String(p.sellerId)]
       const matchCategory = activeCategory === 'All' || p.category === activeCategory
       const matchFloor = activeFloor === 'All' || seller?.floor === Number(activeFloor)
       const q = search.toLowerCase()
@@ -31,7 +35,7 @@ export default function MarketFeed() {
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q)) ||
+        (p.tags || []).some((t) => t.toLowerCase().includes(q)) ||
         seller?.shopName.toLowerCase().includes(q)
       return matchCategory && matchFloor && matchSearch
     })
@@ -176,7 +180,7 @@ export default function MarketFeed() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  seller={sellerMap[product.sellerId]}
+                  seller={sellerMap[String(product.sellerId)]}
                 />
               ))}
             </div>
@@ -201,11 +205,18 @@ function ProductCard({ product, seller }) {
   const { marketId } = useParams()
   if (!seller) return null
 
+  // whatsapp fallback: derive from phone if field missing
+  const waNumber = seller.whatsapp
+    || (seller.phone || '').replace(/[\s+]/g, '')
+
   return (
     <div className="product-card">
-      {/* Product image area */}
+      {/* Product image area — real photo if uploaded, emoji otherwise */}
       <div className="product-thumb">
-        <span className="product-emoji">{product.emoji}</span>
+        {product.photo
+          ? <img src={product.photo} alt={product.name} className="product-thumb-img" />
+          : <span className="product-emoji">{product.emoji || '🛍️'}</span>
+        }
       </div>
 
       {/* Content */}
@@ -230,11 +241,11 @@ function ProductCard({ product, seller }) {
 
         {/* Actions */}
         <div className="product-actions">
-          <a href={`tel:${seller.phone.replace(/\s/g, '')}`} className="seller-btn call">
+          <a href={`tel:${(seller.phone || '').replace(/\s/g, '')}`} className="seller-btn call">
             📞 Call
           </a>
           <a
-            href={`https://wa.me/${seller.whatsapp}`}
+            href={`https://wa.me/${waNumber}`}
             target="_blank"
             rel="noopener noreferrer"
             className="seller-btn whatsapp"
