@@ -205,7 +205,10 @@ function ProductCard({ product, seller }) {
   return (
     <div className="stp-product-card">
       <div className="stp-product-img-wrap">
-        <span className="stp-product-emoji">{product.emoji}</span>
+        {product.photo
+          ? <img src={product.photo} alt={product.name} className="stp-product-img" />
+          : <span className="stp-product-emoji">{product.emoji}</span>
+        }
         <span className="stp-zoom-hint">🔍</span>
       </div>
       <div className="stp-product-info">

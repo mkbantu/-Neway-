@@ -158,6 +158,7 @@ export function AppProvider({ children }) {
       category: data.category,
       price: Number(data.price),
       emoji: data.emoji || '🛍️',
+      photo: data.photo || null,
       tags: [data.category.toLowerCase()],
     }
     const next = [...products, newProduct]

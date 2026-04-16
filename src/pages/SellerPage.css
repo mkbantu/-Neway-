@@ -269,6 +269,12 @@
   justify-content: center;
   overflow: hidden;
 }
+.stp-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .stp-product-emoji { font-size: 72px; line-height: 1; }
 .stp-zoom-hint {
   position: absolute;

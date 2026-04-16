@@ -31,7 +31,7 @@ export default function MyShop() {
   const [page, setPage] = useState('overview')
   const [toast, setToast] = useState('')
   const [showModal, setShowModal] = useState(false)
-  const [form, setForm] = useState({ name: '', category: '', price: '', emoji: '🛍️' })
+  const [form, setForm] = useState({ name: '', category: '', price: '', emoji: '🛍️', photo: null })
   const [formError, setFormError] = useState('')
 
   if (!customer) return <Navigate to="/signin?from=/my-shop" replace />
@@ -49,9 +49,30 @@ export default function MyShop() {
   }
 
   function openAddProduct() {
-    setForm({ name: '', category: '', price: '', emoji: '🛍️' })
+    setForm({ name: '', category: '', price: '', emoji: '🛍️', photo: null })
     setFormError('')
     setShowModal(true)
+  }
+
+  function handlePhotoChange(e) {
+    const file = e.target.files[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (evt) => {
+      const img = new Image()
+      img.onload = () => {
+        const MAX = 600
+        let w = img.width, h = img.height
+        if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX } }
+        else        { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX } }
+        const canvas = document.createElement('canvas')
+        canvas.width = w; canvas.height = h
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h)
+        setForm(f => ({ ...f, photo: canvas.toDataURL('image/jpeg', 0.78) }))
+      }
+      img.src = evt.target.result
+    }
+    reader.readAsDataURL(file)
   }
 
   function handleAddProduct(e) {
@@ -66,6 +87,7 @@ export default function MyShop() {
       category: form.category,
       price:    form.price,
       emoji:    form.emoji,
+      photo:    form.photo || null,
     })
     setShowModal(false)
     showToast('✅ Product added successfully!')
@@ -204,7 +226,16 @@ export default function MyShop() {
                   <tbody>
                     {myProducts.slice(0, 5).map((p) => (
                       <tr key={p.id}>
-                        <td><span style={{ fontSize: 20, marginRight: 8 }}>{p.emoji}</span>{p.name}</td>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                            <div className="ms2-product-thumb">
+                              {p.photo
+                                ? <img src={p.photo} alt={p.name} />
+                                : <span>{p.emoji}</span>}
+                            </div>
+                            <span style={{ fontWeight: 600 }}>{p.name}</span>
+                          </div>
+                        </td>
                         <td><span className="ms2-status-badge ms2-status-active">{p.category}</span></td>
                         <td style={{ fontWeight: 700, color: '#2e7d32' }}>{p.price.toLocaleString()} RWF</td>
                       </tr>
@@ -237,7 +268,13 @@ export default function MyShop() {
                   <tbody>
                     {myProducts.map((p) => (
                       <tr key={p.id}>
-                        <td style={{ fontSize: 24 }}>{p.emoji}</td>
+                        <td>
+                          <div className="ms2-product-thumb">
+                            {p.photo
+                              ? <img src={p.photo} alt={p.name} />
+                              : <span style={{ fontSize: 22 }}>{p.emoji}</span>}
+                          </div>
+                        </td>
                         <td style={{ fontWeight: 600 }}>{p.name}</td>
                         <td><span className="ms2-status-badge ms2-status-active">{p.category}</span></td>
                         <td style={{ fontWeight: 700, color: '#2e7d32' }}>{p.price.toLocaleString()}</td>
@@ -312,6 +349,37 @@ export default function MyShop() {
               <button className="ms2-modal-close" onClick={() => setShowModal(false)}>✕</button>
             </div>
             <form onSubmit={handleAddProduct} style={{ padding: 20 }}>
+
+              {/* ── Photo upload ── */}
+              <div className="ms2-form-group" style={{ marginBottom: 16 }}>
+                <label>Product Photo <span style={{ fontWeight: 400, color: '#aaa' }}>(recommended)</span></label>
+                <label className="ms2-photo-upload-area" htmlFor="ms2-photo-input">
+                  {form.photo ? (
+                    <img src={form.photo} alt="preview" className="ms2-photo-preview" />
+                  ) : (
+                    <div className="ms2-photo-placeholder">
+                      <span className="ms2-photo-placeholder-icon">📷</span>
+                      <span className="ms2-photo-placeholder-text">Click to upload photo</span>
+                      <span className="ms2-photo-placeholder-sub">JPG, PNG · auto-resized</span>
+                    </div>
+                  )}
+                  {form.photo && (
+                    <button
+                      type="button"
+                      className="ms2-photo-remove"
+                      onClick={(e) => { e.preventDefault(); setForm(f => ({ ...f, photo: null })) }}
+                    >✕ Remove</button>
+                  )}
+                </label>
+                <input
+                  id="ms2-photo-input"
+                  type="file"
+                  accept="image/*"
+                  style={{ display: 'none' }}
+                  onChange={handlePhotoChange}
+                />
+              </div>
+
               <div className="ms2-form-row">
                 <div className="ms2-form-group">
                   <label>Product Name *</label>
@@ -333,7 +401,7 @@ export default function MyShop() {
                     onChange={(e) => { setForm(f => ({...f, price: e.target.value})); setFormError('') }} />
                 </div>
                 <div className="ms2-form-group">
-                  <label>Emoji icon</label>
+                  <label>Emoji <span style={{ fontWeight: 400, color: '#aaa' }}>(fallback if no photo)</span></label>
                   <input type="text" placeholder="🛍️" value={form.emoji}
                     onChange={(e) => setForm(f => ({...f, emoji: e.target.value}))} style={{ fontSize: 20 }} />
                 </div>
