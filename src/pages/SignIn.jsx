@@ -178,10 +178,10 @@ export default function SignIn() {
             <span className="si-seller-cta-icon">🏪</span>
             <div>
               <div className="si-seller-cta-title">Are you a market seller?</div>
-              <div className="si-seller-cta-sub">Register your stall and get your free online shop</div>
+              <div className="si-seller-cta-sub">Sign in to your seller dashboard or register your stall</div>
             </div>
-            <Link to="/seller-register" className="si-seller-cta-btn">
-              Register shop →
+            <Link to="/seller-portal" className="si-seller-cta-btn">
+              Seller portal →
             </Link>
           </div>
         </div>

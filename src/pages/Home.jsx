@@ -168,7 +168,10 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="#" className="btn btn-primary">Register your shop →</a>
+              <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
+                <Link to="/seller-portal" className="btn btn-primary">🏪 Seller sign in →</Link>
+                <Link to="/seller-register" className="btn btn-outline">Register your shop</Link>
+              </div>
             </div>
           </div>
         </div>

@@ -79,8 +79,8 @@ export default function NavUser() {
               </Link>
             )}
             {!isSeller && !isPending && (
-              <Link to="/seller-register" className="nav-user-dropdown-item accent" onClick={() => setOpen(false)}>
-                📝 Register your shop
+              <Link to="/seller-portal" className="nav-user-dropdown-item accent" onClick={() => setOpen(false)}>
+                🏪 Seller portal
               </Link>
             )}
 

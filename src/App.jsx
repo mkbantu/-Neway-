@@ -7,6 +7,7 @@ import MarketFeed from './pages/MarketFeed'
 import SellerPage from './pages/SellerPage'
 import SignIn from './pages/SignIn'
 import SellerRegister from './pages/SellerRegister'
+import SellerPortal from './pages/SellerPortal'
 import MyShop from './pages/MyShop'
 import SuperAdmin from './pages/admin/SuperAdmin'
 import MarketAdminLogin from './pages/market-admin/MarketAdminLogin'
@@ -24,6 +25,7 @@ export default function App() {
               <Route path="/markets/:marketId/sellers/:sellerId" element={<SellerPage />} />
               <Route path="/signin" element={<SignIn />} />
               <Route path="/seller-register" element={<SellerRegister />} />
+              <Route path="/seller-portal" element={<SellerPortal />} />
               <Route path="/my-shop" element={<MyShop />} />
               <Route path="/admin" element={<SuperAdmin />} />
               <Route path="/market-admin" element={<MarketAdminLogin />} />

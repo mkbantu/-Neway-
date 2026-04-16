@@ -1,0 +1,199 @@
+/* ── Shell ── */
+.sp-shell {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0f172a 0%, #16213e 60%, #0d3b2e 100%);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+}
+
+/* ── Header ── */
+.sp-header {
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.sp-header-logo { text-decoration: none; font-size: 20px; font-weight: 800; color: #fff; }
+.sp-header-divider { width: 1px; height: 20px; background: rgba(255,255,255,.15); }
+.sp-header-sub { font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; text-transform: uppercase; letter-spacing: .09em; }
+.sp-header-back { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+.sp-header-back:hover { color: rgba(255,255,255,.75); }
+
+/* ── Body ── */
+.sp-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 60px 20px;
+  align-items: start;
+}
+
+/* ── Left pitch panel ── */
+.sp-pitch {
+  padding: 0 48px 0 0;
+  color: #fff;
+}
+.sp-pitch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16,185,129,.18);
+  border: 1px solid rgba(16,185,129,.3);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 20px;
+}
+.sp-pitch-title {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  letter-spacing: -.5px;
+}
+.sp-pitch-title span { color: var(--accent); }
+.sp-pitch-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.7;
+  margin: 0 0 36px;
+}
+.sp-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sp-benefit-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.sp-benefit-text strong { font-size: 14px; color: #fff; display: block; margin-bottom: 2px; }
+.sp-benefit-text span { font-size: 12px; color: rgba(255,255,255,.4); line-height: 1.5; }
+
+/* ── Right card ── */
+.sp-card {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  overflow: hidden;
+}
+
+.sp-card-top {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 24px 28px 20px;
+  color: #fff;
+}
+.sp-card-top-icon { font-size: 28px; margin-bottom: 8px; }
+.sp-card-top-title { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+.sp-card-top-sub { font-size: 13px; color: rgba(255,255,255,.7); margin: 0; }
+
+/* ── Tabs ── */
+.sp-tabs {
+  display: flex;
+  border-bottom: 2px solid #f1f5f9;
+  padding: 0 28px;
+}
+.sp-tab {
+  flex: 1; padding: 15px 0;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted);
+  background: none; border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+  font-family: var(--font);
+}
+.sp-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.sp-tab:hover:not(.active) { color: var(--text); }
+
+/* ── Form ── */
+.sp-form {
+  padding: 24px 28px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sp-field { display: flex; flex-direction: column; gap: 5px; }
+.sp-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; }
+.sp-input {
+  width: 100%; padding: 12px 14px;
+  border: 2px solid #e2e8f0; border-radius: 10px;
+  font-size: 14px; font-family: var(--font); color: var(--text);
+  background: #f8fafc;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+  box-sizing: border-box;
+}
+.sp-input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(16,185,129,.12); }
+.sp-input.error { border-color: #ef4444; }
+.sp-input::placeholder { color: #94a3b8; }
+
+.sp-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; font-size: 13px; font-weight: 500; padding: 10px 14px; border-radius: 10px; }
+
+.sp-btn {
+  width: 100%; padding: 14px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 700; font-family: var(--font);
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  box-shadow: 0 4px 14px rgba(16,185,129,.3);
+}
+.sp-btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+.sp-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.sp-switch { text-align: center; font-size: 13px; color: var(--text-muted); padding: 14px 28px 8px; margin: 0; }
+.sp-switch-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font); padding: 0; }
+.sp-switch-btn:hover { text-decoration: underline; }
+
+/* ── Register new prompt ── */
+.sp-new-seller {
+  margin: 8px 28px 24px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sp-new-seller-icon { font-size: 22px; flex-shrink: 0; }
+.sp-new-seller-text { flex: 1; }
+.sp-new-seller-title { font-size: 13px; font-weight: 700; color: #166534; }
+.sp-new-seller-sub { font-size: 11px; color: #4ade80; margin-top: 1px; color: #15803d; }
+.sp-new-seller-link {
+  padding: 7px 12px;
+  background: var(--accent); color: #fff;
+  border-radius: 8px; text-decoration: none;
+  font-size: 12px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+  transition: opacity .2s;
+}
+.sp-new-seller-link:hover { opacity: .88; }
+
+/* ── Responsive ── */
+@media (max-width: 780px) {
+  .sp-body { grid-template-columns: 1fr; padding: 32px 16px 48px; }
+  .sp-pitch { padding: 0 0 32px; }
+  .sp-pitch-title { font-size: 24px; }
+  .sp-header { padding: 16px 20px; }
+}
