@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useApp } from '../../../context/AppContext'
 
 const blank = { name: '', location: '', floors: '', totalStalls: '', managedBy: '', status: 'soon' }
@@ -88,6 +89,7 @@ export default function Markets() {
                           >
                             {m.status === 'live' ? 'Set offline' : 'Go live'}
                           </button>
+                          <Link to={`/market-admin/${m.id}`} className="admin-btn admin-btn-primary admin-btn-sm">Manage →</Link>
                           <button className="admin-btn admin-btn-danger admin-btn-sm" onClick={() => removeMarket(m.id)}>✕</button>
                         </div>
                       </td>

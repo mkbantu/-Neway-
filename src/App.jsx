@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import MarketFeed from './pages/MarketFeed'
 import SellerPage from './pages/SellerPage'
 import SuperAdmin from './pages/admin/SuperAdmin'
+import MarketAdmin from './pages/market-admin/MarketAdmin'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/markets/:marketId" element={<MarketFeed />} />
           <Route path="/markets/:marketId/sellers/:sellerId" element={<SellerPage />} />
           <Route path="/admin" element={<SuperAdmin />} />
+        <Route path="/market-admin/:marketId" element={<MarketAdmin />} />
         </Routes>
       </BrowserRouter>
       </AppProvider>
