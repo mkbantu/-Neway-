@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BrandName, usePlatform } from '../context/PlatformContext'
 import { useApp } from '../context/AppContext'
+import NavUser from '../components/NavUser'
 import '../App.css'
 
 export default function Home() {
@@ -17,10 +18,7 @@ export default function Home() {
             <a href="#sellers">For Sellers</a>
             <a href="#how-it-works">How it works</a>
           </nav>
-          <div className="nav-actions">
-            <a href="#" className="nav-signin">Sign in</a>
-            <a href="#" className="btn btn-primary">Get started</a>
-          </div>
+          <NavUser />
         </div>
       </header>
 
@@ -187,7 +185,7 @@ export default function Home() {
             <div className="footer-links">
               <a href="#markets">Markets</a>
               <a href="#sellers">Sell with us</a>
-              <a href="#">Sign in</a>
+              <Link to="/signin">Sign in</Link>
               <a href="#how-it-works">How it works</a>
             </div>
           </div>

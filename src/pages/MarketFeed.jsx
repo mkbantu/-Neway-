@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { categories } from '../data/markets'
 import { useApp } from '../context/AppContext'
 import { BrandName } from '../context/PlatformContext'
+import NavUser from '../components/NavUser'
 import '../App.css'
 import './MarketFeed.css'
 
@@ -60,10 +61,7 @@ export default function MarketFeed() {
             <Link to="/#markets">Markets</Link>
             <Link to="/#sellers">For Sellers</Link>
           </nav>
-          <div className="nav-actions">
-            <a href="#" className="nav-signin">Sign in</a>
-            <a href="#" className="btn btn-primary">Get started</a>
-          </div>
+          <NavUser />
         </div>
       </header>
 
